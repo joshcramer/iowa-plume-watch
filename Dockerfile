@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 FROM ubuntu:24.04 AS runtime
-ARG NTNT_VERSION=0.6.4
-ARG NTNT_ARCHIVE_SHA256=d41515e32f8c4bb6834283eb5dd0fbe05739d92a3b8af19f327ae57518544513
+ARG NTNT_VERSION=0.6.6
+ARG NTNT_ARCHIVE_SHA256=b998ba744721a1c41f8572ff13c691de3a81448cee68e1278e8f069614197974
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl libssl3t64 libgcc-s1 \
     && curl --fail --silent --show-error --location --proto '=https' --tlsv1.2 \
       "https://github.com/ntntlang/ntnt/releases/download/v${NTNT_VERSION}/ntnt-linux-x64.tar.gz" -o /tmp/ntnt.tar.gz \
@@ -18,7 +18,7 @@ FROM runtime AS app
 ARG APP_REVISION=development
 LABEL org.opencontainers.image.source="https://github.com/joshcramer/iowa-plume-watch" \
       org.opencontainers.image.revision="$APP_REVISION" \
-      org.opencontainers.image.version="ntnt-0.6.4"
+      org.opencontainers.image.version="ntnt-0.6.6"
 COPY --chown=root:root server.tnt worker.tnt ntnt.toml ./
 COPY --chown=root:root lib/ ./lib/
 COPY --chown=root:root db/ ./db/
